@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Shop — Soul Habits</title>
+  <link rel="stylesheet" href="css/main.css"/>
+  <style>
+    .shop-hero { padding:9rem 4rem 4rem;background:var(--warm);border-bottom:1px solid var(--sand); }
+    .shop-hero-inner { display:flex;align-items:flex-end;justify-content:space-between;gap:3rem;flex-wrap:wrap; }
+    .shop-hero h1 { font-family:var(--font-display);font-size:clamp(2.5rem,5vw,4.5rem);font-weight:300;line-height:1.1; }
+    .shop-hero h1 em { color:var(--accent);font-style:italic; }
+    .shop-hero p { max-width:340px;line-height:1.85;color:var(--stone);font-size:.88rem; }
+
+    .shop-wrap { display:grid;grid-template-columns:240px 1fr;gap:3rem;padding:3rem 4rem 6rem; }
+
+    /* SIDEBAR */
+    .filter-sidebar { position:sticky;top:90px;align-self:start; }
+    .filter-group { margin-bottom:2.4rem; }
+    .filter-group h4 { font-size:.67rem;letter-spacing:.18em;text-transform:uppercase;color:var(--stone);margin-bottom:1.1rem;padding-bottom:.55rem;border-bottom:1px solid var(--sand); }
+    .filter-opt { display:flex;align-items:center;gap:.7rem;margin-bottom:.65rem;cursor:pointer; }
+    .filter-opt input[type=checkbox] { accent-color:var(--accent);cursor:pointer;width:14px;height:14px;flex-shrink:0; }
+    .filter-opt label { font-size:.81rem;color:var(--bark);cursor:pointer;transition:color .2s; }
+    .filter-opt:hover label { color:var(--accent); }
+    .filter-opt input:checked + label { color:var(--accent); }
+    .price-range { width:100%;accent-color:var(--accent);margin:.6rem 0; }
+    .price-labels { display:flex;justify-content:space-between;font-size:.72rem;color:var(--stone); }
+    .active-filters { display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.2rem; }
+    .filter-chip { background:var(--warm);border:1px solid var(--sand);font-size:.68rem;padding:.25rem .7rem;color:var(--bark);display:flex;align-items:center;gap:.4rem;cursor:pointer;transition:all .2s; }
+    .filter-chip:hover { border-color:var(--accent);color:var(--error); }
+    .filter-chip span { color:var(--stone); }
+
+    /* MAIN */
+    .shop-toolbar { display:flex;justify-content:space-between;align-items:center;margin-bottom:1.8rem;flex-wrap:wrap;gap:1rem; }
+    .shop-count { font-size:.8rem;color:var(--stone); }
+    .sort-select { padding:.6rem 1.1rem;border:1px solid var(--sand);background:white;font-family:var(--font-body);font-size:.8rem;color:var(--bark);cursor:pointer;outline:none;transition:border-color .2s; }
+    .sort-select:focus { border-color:var(--accent); }
+    .shop-grid { display:grid;grid-template-columns:repeat(3,1fr);gap:1.8rem; }
+    .no-results { padding:5rem 0;text-align:center;color:var(--stone);font-size:.9rem;grid-column:span 3; }
+    .no-results .big { font-size:3rem;margin-bottom:1rem;display:block;opacity:.3; }
+
+    @media(max-width:1100px) { .shop-grid { grid-template-columns:repeat(2,1fr); } }
+    @media(max-width:900px) {
+      .shop-wrap { grid-template-columns:1fr;padding:2rem 1.4rem 4rem; }
+      .filter-sidebar { position:static; }
+      .shop-grid { grid-template-columns:repeat(2,1fr); }
+      .shop-hero { padding:7rem 1.4rem 3rem; }
+    }
+    @media(max-width:500px) { .shop-grid { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+
+<div id="site-shell"></div>
+
+<div class="shop-hero">
+  <div class="shop-hero-inner">
+    <h1>Our <em>Collection</em></h1>
+    <p>Everything you need to build a calming ritual — from soothing scents to words that heal.</p>
+  </div>
+</div>
+
+<div class="shop-wrap">
+  <!-- SIDEBAR FILTERS -->
+  <aside class="filter-sidebar">
+    <div id="activeFilters" class="active-filters"></div>
+
+    <div class="filter-group">
+      <h4>Category</h4>
+      <div class="filter-opt"><input type="checkbox" id="f-candle" value="Candle" onchange="applyFilters()"><label for="f-candle">Scented Candles <span style="color:var(--stone)">(6)</span></label></div>
+      <div class="filter-opt"><input type="checkbox" id="f-booklet" value="Booklet" onchange="applyFilters()"><label for="f-booklet">Affirmation Booklets <span style="color:var(--stone)">(5)</span></label></div>
+      <div class="filter-opt"><input type="checkbox" id="f-poster" value="Poster" onchange="applyFilters()"><label for="f-poster">Calming Posters <span style="color:var(--stone)">(5)</span></label></div>
+    </div>
+
+    <div class="filter-group">
+      <h4>Max Price: <span id="priceLabel">₹1,200</span></h4>
+      <input type="range" class="price-range" id="priceRange" min="200" max="1200" value="1200" step="50" oninput="updatePriceLabel();applyFilters()"/>
+      <div class="price-labels"><span>₹200</span><span>₹1,200</span></div>
+    </div>
+
+    <div class="filter-group">
+      <h4>Tags</h4>
+      <div class="filter-opt"><input type="checkbox" id="f-new" value="new" onchange="applyFilters()"><label for="f-new">New Arrivals</label></div>
+      <div class="filter-opt"><input type="checkbox" id="f-sale" value="sale" onchange="applyFilters()"><label for="f-sale">On Sale</label></div>
+      <div class="filter-opt"><input type="checkbox" id="f-best" value="best" onchange="applyFilters()"><label for="f-best">Bestsellers</label></div>
+    </div>
+
+    <button class="btn btn-outline btn-full" onclick="clearAllFilters()">Clear All Filters</button>
+  </aside>
+
+  <!-- PRODUCT MAIN -->
+  <div>
+    <div class="shop-toolbar">
+      <span class="shop-count" id="shopCount">Showing 16 products</span>
+      <select class="sort-select" id="sortSelect" onchange="applyFilters()">
+        <option value="default">Sort: Featured</option>
+        <option value="price-asc">Price: Low to High</option>
+        <option value="price-desc">Price: High to Low</option>
+        <option value="name-asc">Name: A–Z</option>
+      </select>
+    </div>
+    <div class="shop-grid" id="shopGrid"></div>
+  </div>
+</div>
+
+<div class="newsletter" style="margin-top:0">
+  <div>
+    <h2>New arrivals in your inbox</h2>
+    <p>Be the first to know about new products and exclusive offers.</p>
+  </div>
+  <div class="nl-form">
+    <input type="email" id="nlEmail" placeholder="Your email address"/>
+    <button onclick="SH.subscribe('nlEmail')">Subscribe</button>
+  </div>
+</div>
+
+<div id="site-footer"></div>
+
+<script src="js/store.js"></script>
+<script src="js/nav-shell.js"></script>
+<script>
+  function renderProduct(p) {
+    const effectivePrice = p.salePrice || p.price;
+    return `
+      <div class="product-card">
+        <div class="product-image" style="background:${p.bg}">
+          <span class="ph-icon">${p.emoji}</span>
+          <p class="ph-label">Product Image</p>
+          ${p.tag ? `<div class="product-tag ${p.tag==='sale'?'sale':''}">${p.tag==='best'?'Bestseller':p.tag==='new'?'New':'Sale'}</div>` : ''}
+          <div class="product-overlay">
+            <button class="overlay-btn" onclick="handleAdd('${p.id}','${p.name}')">Add to Basket</button>
+          </div>
+        </div>
+        <div class="product-info">
+          <div class="product-cat">${p.category}</div>
+          <div class="product-name">${p.name}</div>
+          <div class="product-price">
+            ${p.salePrice ? `<span class="price-original">${SH.fmt(p.price)}</span>${SH.fmt(p.salePrice)}` : SH.fmt(p.price)}
+          </div>
+          <p style="font-size:.76rem;color:var(--stone);margin-top:.5rem;line-height:1.5">${p.desc}</p>
+        </div>
+      </div>`;
+  }
+
+  function applyFilters() {
+    const cats = ['Candle','Booklet','Poster'].filter(c => document.getElementById('f-'+c.toLowerCase())?.checked);
+    const tags = ['new','sale','best'].filter(t => document.getElementById('f-'+t)?.checked);
+    const maxPrice = parseInt(document.getElementById('priceRange').value);
+    const sort = document.getElementById('sortSelect').value;
+
+    let products = SH.PRODUCTS.filter(p => {
+      const ep = p.salePrice || p.price;
+      const catOk = cats.length === 0 || cats.includes(p.category);
+      const tagOk = tags.length === 0 || tags.includes(p.tag);
+      const priceOk = ep <= maxPrice;
+      return catOk && tagOk && priceOk;
+    });
+
+    if (sort === 'price-asc') products.sort((a,b) => (a.salePrice||a.price)-(b.salePrice||b.price));
+    else if (sort === 'price-desc') products.sort((a,b) => (b.salePrice||b.price)-(a.salePrice||a.price));
+    else if (sort === 'name-asc') products.sort((a,b) => a.name.localeCompare(b.name));
+
+    const grid = document.getElementById('shopGrid');
+    document.getElementById('shopCount').textContent = `Showing ${products.length} product${products.length!==1?'s':''}`;
+    grid.innerHTML = products.length
+      ? products.map(renderProduct).join('')
+      : `<div class="no-results"><span class="big">🔍</span>No products match your filters.<br><button class="btn btn-outline" onclick="clearAllFilters()" style="margin-top:1.5rem">Clear Filters</button></div>`;
+
+    renderActiveFilters(cats, tags, maxPrice);
+  }
+
+  function renderActiveFilters(cats, tags, maxPrice) {
+    const chips = [];
+    cats.forEach(c => chips.push({ label: c, clear: () => { document.getElementById('f-'+c.toLowerCase()).checked=false; applyFilters(); } }));
+    tags.forEach(t => chips.push({ label: t==='best'?'Bestseller':t==='new'?'New':'Sale', clear: () => { document.getElementById('f-'+t).checked=false; applyFilters(); } }));
+    if (maxPrice < 1200) chips.push({ label: `Under ${SH.fmt(maxPrice)}`, clear: () => { document.getElementById('priceRange').value=1200; updatePriceLabel(); applyFilters(); } });
+    const el = document.getElementById('activeFilters');
+    el.innerHTML = chips.map((c,i) => `<div class="filter-chip" onclick="clearChip(${i})"><span>${c.label}</span> ✕</div>`).join('');
+    window._filterChips = chips;
+  }
+
+  function clearChip(i) { window._filterChips[i].clear(); }
+
+  function clearAllFilters() {
+    ['f-candle','f-booklet','f-poster','f-new','f-sale','f-best'].forEach(id => { const el=document.getElementById(id); if(el) el.checked=false; });
+    document.getElementById('priceRange').value = 1200;
+    updatePriceLabel();
+    document.getElementById('sortSelect').value = 'default';
+    applyFilters();
+  }
+
+  function updatePriceLabel() {
+    const val = document.getElementById('priceRange').value;
+    document.getElementById('priceLabel').textContent = SH.fmt(parseInt(val));
+  }
+
+  function handleAdd(id, name) {
+    SH.addToCart(id);
+    SH.toast(`${name} added to basket 🛒`);
+  }
+
+  // Read URL param for category pre-filter
+  document.addEventListener('DOMContentLoaded', () => {
+    const params = new URLSearchParams(location.search);
+    const cat = params.get('cat');
+    if (cat) {
+      const el = document.getElementById('f-' + cat.toLowerCase());
+      if (el) el.checked = true;
+    }
+    applyFilters();
+  });
+</script>
+</body>
+</html>

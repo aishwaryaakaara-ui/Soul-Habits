@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Soul Habits — Nurture Your Inner Peace</title>
+  <link rel="stylesheet" href="css/main.css"/>
+  <style>
+    /* ── HERO ── */
+    .hero { min-height:100vh;display:grid;grid-template-columns:1fr 1fr;padding-top:72px;overflow:hidden; }
+    .hero-left { display:flex;flex-direction:column;justify-content:center;padding:5rem 3.5rem 5rem 4rem;animation:fadeIn .7s ease; }
+    .hero-eyebrow { font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--stone);margin-bottom:1.4rem;display:flex;align-items:center;gap:.9rem; }
+    .hero-eyebrow::before { content:'';width:36px;height:1px;background:var(--sand);display:block; }
+    .hero-h1 { font-family:var(--font-display);font-size:clamp(3rem,4.5vw,5rem);font-weight:300;line-height:1.1;color:var(--deep);margin-bottom:1.7rem; }
+    .hero-h1 em { color:var(--accent);font-style:italic; }
+    .hero-sub { font-size:.93rem;line-height:1.85;color:var(--stone);max-width:420px;margin-bottom:2.8rem; }
+    .hero-ctas { display:flex;gap:1.2rem;flex-wrap:wrap; }
+    .hero-right { background:var(--warm);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center; }
+    .hero-ph { display:flex;flex-direction:column;align-items:center;gap:.8rem;color:var(--stone); }
+    .hero-ph .big-em { font-size:6rem;opacity:.18; }
+    .hero-ph p { font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;opacity:.45; }
+    .hero-badge { position:absolute;bottom:3.5rem;left:-1rem;background:var(--cream);padding:1.2rem 1.6rem;border-left:3px solid var(--accent);box-shadow:0 8px 40px rgba(46,38,32,.12);animation:floatUp 3s ease-in-out infinite; }
+    .hero-badge .num { font-family:var(--font-display);font-size:2rem;color:var(--accent);line-height:1; }
+    .hero-badge .lbl { font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:var(--stone); }
+
+    /* ── FEATURED ── */
+    .products-grid { display:grid;grid-template-columns:repeat(3,1fr);gap:2rem; }
+    
+    /* ── CATEGORIES ── */
+    .cat-grid { display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.5rem; }
+    .cat-card { position:relative;overflow:hidden;cursor:pointer;background:var(--warm);display:flex;align-items:flex-end;transition:transform .3s;text-decoration:none; }
+    .cat-card:first-child { grid-row:span 2;min-height:660px; }
+    .cat-card:not(:first-child) { height:320px; }
+    .cat-card:hover { transform:scale(.985); }
+    .cat-ph { position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6rem;color:var(--bark); }
+    .cat-ph .icon { font-size:4.5rem;opacity:.18; }
+    .cat-ph p { font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;opacity:.4; }
+    .cat-overlay { position:absolute;inset:0;background:linear-gradient(to top,rgba(46,38,32,.75) 0%,transparent 60%); }
+    .cat-info { position:relative;z-index:2;padding:2rem;color:var(--cream); }
+    .cat-info h3 { font-family:var(--font-display);font-size:1.5rem;font-weight:300;margin-bottom:.3rem; }
+    .cat-info p { font-size:.73rem;opacity:.7;margin-bottom:.7rem; }
+    .cat-link { font-size:.65rem;letter-spacing:.14em;text-transform:uppercase;color:var(--blush);border-bottom:1px solid var(--blush);padding-bottom:2px; }
+
+    @media(max-width:1024px) {
+      .hero { grid-template-columns:1fr; }
+      .hero-right { display:none; }
+      .products-grid { grid-template-columns:repeat(2,1fr); }
+      .cat-grid { grid-template-columns:1fr 1fr; }
+      .cat-card:first-child { grid-row:auto;min-height:300px; }
+      .cat-card:not(:first-child) { height:260px; }
+    }
+    @media(max-width:600px) {
+      .products-grid { grid-template-columns:1fr; }
+      .cat-grid { grid-template-columns:1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="site-shell"></div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Crafted for your calm</div>
+    <h1 class="hero-h1">Nurture your <em>inner peace,</em> daily.</h1>
+    <p class="hero-sub">Thoughtfully curated products to ease anxiety and stress — scented candles, affirmation booklets, and calming posters for your sanctuary.</p>
+    <div class="hero-ctas">
+      <a href="shop.html" class="btn btn-primary">Shop Now →</a>
+      <a href="about.html" class="btn btn-outline">Our Story</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-ph"><span class="big-em">🕯️</span><p>Hero Image</p></div>
+    <div class="hero-badge">
+      <div class="num">100%</div>
+      <div class="lbl">Natural &amp; mindful</div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-bar">
+  <div class="marquee-track">
+    <span>Scented Candles</span><span class="dot">✦</span><span>Affirmation Booklets</span><span class="dot">✦</span><span>Calming Posters</span><span class="dot">✦</span><span>Stress Relief</span><span class="dot">✦</span><span>Mindful Living</span><span class="dot">✦</span><span>Soul Care</span><span class="dot">✦</span>
+    <span>Scented Candles</span><span class="dot">✦</span><span>Affirmation Booklets</span><span class="dot">✦</span><span>Calming Posters</span><span class="dot">✦</span><span>Stress Relief</span><span class="dot">✦</span><span>Mindful Living</span><span class="dot">✦</span><span>Soul Care</span><span class="dot">✦</span>
+  </div>
+</div>
+
+<!-- FEATURED PRODUCTS -->
+<section class="section">
+  <div class="section-label">Hand-picked</div>
+  <div class="section-title">Featured <em>Favourites</em></div>
+  <div class="products-grid" id="featuredGrid"></div>
+</section>
+
+<!-- VALUES -->
+<div class="values-strip">
+  <div class="value-item"><div class="value-icon">🌿</div><div class="value-title">All Natural</div><div class="value-text">Every product is crafted with natural, mindful ingredients for your wellbeing.</div></div>
+  <div class="value-item"><div class="value-icon">📦</div><div class="value-title">Eco Packaging</div><div class="value-text">Sustainable, recyclable packaging because we care for the earth too.</div></div>
+  <div class="value-item"><div class="value-icon">💌</div><div class="value-title">Made with Love</div><div class="value-text">Each item is thoughtfully designed to bring calm into your daily rituals.</div></div>
+  <div class="value-item"><div class="value-icon">🚚</div><div class="value-title">Free Delivery</div><div class="value-text">Free shipping across India on all orders above ₹999.</div></div>
+</div>
+
+<!-- CATEGORIES -->
+<section class="section">
+  <div class="section-label">Browse by</div>
+  <div class="section-title">Shop by <em>Category</em></div>
+  <div class="cat-grid">
+    <a href="shop.html?cat=Candle" class="cat-card">
+      <div class="cat-ph"><span class="icon">🕯️</span><p>Category Image</p></div>
+      <div class="cat-overlay"></div>
+      <div class="cat-info"><h3>Scented Candles</h3><p>Aromatherapy for your soul</p><span class="cat-link">Explore →</span></div>
+    </a>
+    <a href="shop.html?cat=Booklet" class="cat-card">
+      <div class="cat-ph"><span class="icon">📖</span><p>Category Image</p></div>
+      <div class="cat-overlay"></div>
+      <div class="cat-info"><h3>Affirmation Booklets</h3><p>Words that heal and uplift</p><span class="cat-link">Explore →</span></div>
+    </a>
+    <a href="shop.html?cat=Poster" class="cat-card">
+      <div class="cat-ph"><span class="icon">🖼️</span><p>Category Image</p></div>
+      <div class="cat-overlay"></div>
+      <div class="cat-info"><h3>Calming Posters</h3><p>Visual serenity for your space</p><span class="cat-link">Explore →</span></div>
+    </a>
+  </div>
+</section>
+
+<!-- QUOTE -->
+<div class="quote-band">
+  <p class="quote-text">"You don't have to be positive all the time. It's perfectly okay to feel sad, angry, annoyed — you are human, not a robot."</p>
+  <div class="quote-author">— Soul Habits</div>
+</div>
+
+<!-- NEWSLETTER -->
+<div class="newsletter">
+  <div>
+    <h2>Join the calm community</h2>
+    <p>Get gentle reminders, new arrivals, and soulful discounts delivered to your inbox.</p>
+  </div>
+  <div class="nl-form">
+    <input type="email" id="nlEmail" placeholder="Your email address"/>
+    <button onclick="SH.subscribe('nlEmail')">Subscribe</button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div id="site-footer"></div>
+
+<script src="js/store.js"></script>
+<script src="js/nav-shell.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    // Render 3 featured products
+    const featured = ['c1','b1','p1'].map(id => SH.PRODUCTS.find(p => p.id === id));
+    document.getElementById('featuredGrid').innerHTML = featured.map(p => `
+      <div class="product-card">
+        <div class="product-image" style="background:${p.bg}">
+          <span class="ph-icon">${p.emoji}</span><p class="ph-label">Product Image</p>
+          ${p.tag ? `<div class="product-tag ${p.tag==='sale'?'sale':''}">${p.tag==='best'?'Bestseller':p.tag==='new'?'New':'Sale'}</div>` : ''}
+          <div class="product-overlay">
+            <button class="overlay-btn" onclick="event.stopPropagation();handleAdd('${p.id}','${p.name}')">Add to Basket</button>
+          </div>
+        </div>
+        <div class="product-info">
+          <div class="product-cat">${p.category}</div>
+          <div class="product-name">${p.name}</div>
+          <div class="product-price">
+            ${p.salePrice ? `<span class="price-original">${SH.fmt(p.price)}</span>${SH.fmt(p.salePrice)}` : SH.fmt(p.price)}
+          </div>
+        </div>
+      </div>`).join('');
+  });
+
+  function handleAdd(id, name) {
+    SH.addToCart(id);
+    SH.toast(`${name} added to basket 🛒`);
+    SH.toggleCart();
+  }
+</script>
+</body>
+</html>

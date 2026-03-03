@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>About — Soul Habits</title>
+  <link rel="stylesheet" href="css/main.css"/>
+  <style>
+    .about-hero { min-height:70vh;background:var(--deep);display:flex;align-items:flex-end;padding:4rem;padding-top:140px;position:relative;overflow:hidden; }
+    .about-hero::before { content:'soul';font-family:var(--font-display);font-size:28vw;color:rgba(255,255,255,.03);position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;font-weight:300;line-height:1;white-space:nowrap; }
+    .about-hero-inner { position:relative;z-index:1;max-width:700px; }
+    .about-hero h1 { font-family:var(--font-display);font-size:clamp(3rem,6vw,6rem);font-weight:300;color:var(--cream);line-height:1.05;margin-bottom:1.2rem; }
+    .about-hero h1 em { color:var(--blush); }
+    .about-hero p { color:rgba(247,242,234,.6);font-size:.93rem;line-height:1.85;max-width:500px; }
+
+    .story-section { display:grid;grid-template-columns:1fr 1fr;gap:6rem;padding:7rem 4rem;align-items:center; }
+    .story-text h2 { font-family:var(--font-display);font-size:clamp(2rem,3.5vw,3rem);font-weight:300;line-height:1.2;margin-bottom:1.6rem; }
+    .story-text h2 em { color:var(--accent); }
+    .story-text p { color:var(--stone);line-height:1.95;font-size:.9rem;margin-bottom:1.2rem; }
+    .story-image { background:var(--warm);height:520px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.8rem;color:var(--stone); }
+    .story-image .icon { font-size:5rem;opacity:.18; }
+    .story-image p { font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;opacity:.45; }
+
+    .stats-band { display:grid;grid-template-columns:repeat(4,1fr);background:var(--accent); }
+    .stat-block { padding:3.5rem 2rem;text-align:center;border-right:1px solid rgba(247,242,234,.2); }
+    .stat-block:last-child { border-right:none; }
+    .stat-num { font-family:var(--font-display);font-size:3.5rem;color:var(--cream);line-height:1;margin-bottom:.4rem; }
+    .stat-lbl { font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(247,242,234,.75); }
+
+    .values-section { padding:6rem 4rem;background:var(--warm); }
+    .values-grid { display:grid;grid-template-columns:repeat(3,1fr);gap:2.5rem;margin-top:3rem; }
+    .value-card { background:var(--cream);padding:2.5rem 2rem; }
+    .value-card .icon { font-size:2.5rem;margin-bottom:1.2rem;display:block; }
+    .value-card h3 { font-family:var(--font-display);font-size:1.4rem;margin-bottom:.7rem; }
+    .value-card p { font-size:.83rem;color:var(--stone);line-height:1.8; }
+
+    .team-section { padding:6rem 4rem; }
+    .team-grid { display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:3rem; }
+    .team-card { text-align:center; }
+    .team-photo { height:300px;background:var(--warm);margin-bottom:1.4rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6rem; }
+    .team-photo .icon { font-size:3.5rem;opacity:.2; }
+    .team-photo p { font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;opacity:.4; }
+    .team-name { font-family:var(--font-display);font-size:1.3rem;margin-bottom:.25rem; }
+    .team-role { font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--stone); }
+    .team-bio { font-size:.8rem;color:var(--stone);line-height:1.7;margin-top:.7rem; }
+
+    @media(max-width:900px) {
+      .story-section { grid-template-columns:1fr;gap:3rem;padding:5rem 1.4rem; }
+      .stats-band { grid-template-columns:repeat(2,1fr); }
+      .values-grid { grid-template-columns:1fr; }
+      .team-grid { grid-template-columns:1fr 1fr; }
+      .about-hero { padding:9rem 1.4rem 3rem; }
+    }
+    @media(max-width:560px) { .team-grid { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+
+<div id="site-shell"></div>
+
+<div class="about-hero">
+  <div class="about-hero-inner">
+    <h1>We exist to help you<br><em>breathe easier.</em></h1>
+    <p>Soul Habits was born from a simple belief — that the smallest rituals can carry the deepest healing.</p>
+  </div>
+</div>
+
+<div class="story-section">
+  <div class="story-text">
+    <h2>A brand born from <em>lived anxiety</em></h2>
+    <p>Soul Habits started in 2023 when our founder, struggling with anxiety herself, began curating small, sensory rituals that made her days feel softer. Lighting a candle before journaling. Placing an affirmation card on the mirror. Hanging a gentle reminder on the wall.</p>
+    <p>What started as personal habit-building became a community. Friends asked where she got her things. The answer was always "I made it" — and so Soul Habits was born.</p>
+    <p>Every product in our collection is chosen or created with one question in mind: <em>does this help someone feel a little more okay?</em></p>
+    <a href="shop.html" class="btn btn-primary" style="margin-top:.8rem">Explore Products →</a>
+  </div>
+  <div class="story-image">
+    <span class="icon">🌿</span>
+    <p>Brand Story Image</p>
+  </div>
+</div>
+
+<div class="stats-band">
+  <div class="stat-block"><div class="stat-num">5K+</div><div class="stat-lbl">Happy Customers</div></div>
+  <div class="stat-block"><div class="stat-num">16</div><div class="stat-lbl">Curated Products</div></div>
+  <div class="stat-block"><div class="stat-num">100%</div><div class="stat-lbl">Natural Ingredients</div></div>
+  <div class="stat-block"><div class="stat-num">2023</div><div class="stat-lbl">Year Founded</div></div>
+</div>
+
+<div class="values-section">
+  <div class="section-label">What we stand for</div>
+  <div class="section-title">Our <em>Core Values</em></div>
+  <div class="values-grid">
+    <div class="value-card"><span class="icon">🌱</span><h3>Intentional Living</h3><p>We believe tiny, consistent rituals create lasting change. Every product is chosen to fit naturally into your daily routine.</p></div>
+    <div class="value-card"><span class="icon">🤍</span><h3>Radical Self-Compassion</h3><p>We design for bad days, not just good ones. Real healing isn't linear, and our products meet you exactly where you are.</p></div>
+    <div class="value-card"><span class="icon">🌍</span><h3>Earth Conscious</h3><p>From soy wax candles to recycled paper booklets, we make choices that are good for you and gentle on the planet.</p></div>
+  </div>
+</div>
+
+<div class="team-section">
+  <div class="section-label">The people behind it</div>
+  <div class="section-title">Meet the <em>Team</em></div>
+  <div class="team-grid">
+    <div class="team-card">
+      <div class="team-photo"><span class="icon">🧘</span><p>Team Photo</p></div>
+      <div class="team-name">Priya Sharma</div>
+      <div class="team-role">Founder & Creative Director</div>
+      <p class="team-bio">Priya built Soul Habits from her own healing journey. She designs each product with care and personal intent.</p>
+    </div>
+    <div class="team-card">
+      <div class="team-photo"><span class="icon">🎨</span><p>Team Photo</p></div>
+      <div class="team-name">Aanya Mehta</div>
+      <div class="team-role">Product & Visual Designer</div>
+      <p class="team-bio">Aanya brings beautiful, calming aesthetics to every poster, booklet cover, and candle label we create.</p>
+    </div>
+    <div class="team-card">
+      <div class="team-photo"><span class="icon">✍️</span><p>Team Photo</p></div>
+      <div class="team-name">Rohan Verma</div>
+      <div class="team-role">Content & Community</div>
+      <p class="team-bio">Rohan writes the affirmations, quotes, and mantras that go into every booklet — with warmth and honesty.</p>
+    </div>
+  </div>
+</div>
+
+<div class="quote-band">
+  <p class="quote-text">"You are allowed to be both a masterpiece and a work in progress simultaneously."</p>
+  <div class="quote-author">— Sophia Bush</div>
+</div>
+
+<div class="newsletter">
+  <div>
+    <h2>Stay in the loop</h2>
+    <p>New arrivals, gentle reminders, and soulful discounts in your inbox.</p>
+  </div>
+  <div class="nl-form">
+    <input type="email" id="nlEmail" placeholder="Your email address"/>
+    <button onclick="SH.subscribe('nlEmail')">Subscribe</button>
+  </div>
+</div>
+
+<div id="site-footer"></div>
+
+<script src="js/store.js"></script>
+<script src="js/nav-shell.js"></script>
+</body>
+</html>
